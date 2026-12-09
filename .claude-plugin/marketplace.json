@@ -1,0 +1,38 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "business-crew",
+  "description": "Business Crew: idea to customers to sales",
+  "owner": {
+    "name": "Business Crew",
+    "url": "https://github.com/Dhawansumit"
+  },
+  "plugins": [
+    {
+      "name": "business-crew",
+      "description": "Business Crew: your AI business team inside Claude. From idea to first paying customers to steady sales, with a guided idea-to-plan path, a weekly sales review and the shared biz toolkit. Any country, any currency, no API keys.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/business-crew"
+    },
+    {
+      "name": "business-crew-validate",
+      "description": "Eleven Claude skills plus the shared biz toolkit that test a business idea before you spend money: problems buyers already pay for, competitor map, an honest review panel, simulated buyers, pricing from current spend, unit economics and cash, an offer that passes honesty checks, brand, operations, a dated launch with a real-money test, a clickable demo and a compiled business plan.",
+      "source": {
+        "source": "github",
+        "repo": "Dhawansumit/business-crew-validate"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/business-crew-validate"
+    },
+    {
+      "name": "business-crew-sell",
+      "description": "Eleven Claude skills plus the shared biz toolkit that find and close customers: prospect lists from public sources, pre-call research, short compliant cold emails, a sales board, follow-up rules with calendar export, honest objection answers, priced proposals and contract drafts as PDFs, a monthly forecast, win-backs and approved case studies.",
+      "source": {
+        "source": "github",
+        "repo": "Dhawansumit/business-crew-sell"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/business-crew-sell"
+    }
+  ]
+}
