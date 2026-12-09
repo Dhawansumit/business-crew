@@ -1,132 +1,101 @@
-<p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Business Crew: your AI business team inside Claude">
+<img src="assets/report.svg" width="100%" alt="Business Crew: from idea to income, with the numbers to prove it">
+
+<p>
+<img src="https://img.shields.io/badge/free-MIT-c2410c?style=flat-square" alt="MIT">
+<img src="https://img.shields.io/badge/any-currency-6f675c?style=flat-square" alt="Any currency">
+<img src="https://img.shields.io/badge/API%20keys-none-6f675c?style=flat-square" alt="No API keys">
+<img src="https://github.com/Dhawansumit/business-crew/actions/workflows/tests.yml/badge.svg" alt="tests">
 </p>
 
-<p align="center">
-  <a href="#-get-started"><img src="https://img.shields.io/badge/Install-in%2060%20seconds-ea580c?style=for-the-badge" alt="Install"></a>
-  <a href="#-see-it-work"><img src="https://img.shields.io/badge/See%20it-work-1f2330?style=for-the-badge" alt="See it work"></a>
-  <a href="#-meet-your-crew"><img src="https://img.shields.io/badge/Meet%20the-crew-1f2330?style=for-the-badge" alt="Meet the crew"></a>
-</p>
+## The short version
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-ea580c" alt="MIT">
-  <img src="https://img.shields.io/badge/Claude-skills-0f9d8a" alt="Claude skills">
-  <img src="https://img.shields.io/badge/API%20keys-none-2f6fe4" alt="No API keys">
-  <img src="https://img.shields.io/badge/currency-any-6d4aff" alt="Any currency">
-  <img src="https://img.shields.io/badge/tests-Windows%20%7C%20Mac%20%7C%20Linux-22c55e" alt="Tested">
-</p>
+You have an idea for a business. Business Crew is a team of 28 Claude skills that helps you find out whether people will pay for it, set a price that works, find your first customers, follow up until they say yes or no, and raise money if that ever makes sense. It works in your currency and your language, keeps everything on your computer, and never sends, charges or signs anything without you.
 
-<p align="center"><b>Test an idea. Price it. Find customers. Raise money when it makes sense.<br>
-Your AI business team inside Claude, with honest numbers at every step. You approve everything.</b></p>
+## A founder's first six months
 
-<br>
+<img src="assets/journey.svg" width="100%" alt="Week 1 test the idea, week 2 make the offer, week 3 win customers, month 2 close and grow, month 6 raise if it fits">
 
-## ✨ See it work
+| When | You ask Claude | Skill | You walk away with |
+|---|---|---|---|
+| Week 1 | *"Is my idea any good?"* | `/biz-start` | a price, a break-even point, a go or stop |
+| Week 2 | *"Write an offer they can say yes to"* | `/biz-offer` | an offer page, a demo and a launch calendar |
+| Week 3 | *"Find me 20 clinics and write the first email"* | `/biz-leads` | a sales board and drafts you send |
+| Month 2 | *"What should I focus on this week?"* | `/biz-week` | replies to answer, follow-ups due, three moves |
+| Month 6 | *"Should I raise money?"* | `/biz-raise` | a yes or not yet, and the reason |
 
-<p align="center"><img src="assets/demo.svg" width="100%" alt="An idea walked through to a tested plan"></p>
+## Numbers, not hype
 
-## 🚀 Get started
-
-<p align="center"><img src="assets/steps.svg" width="100%" alt="Install, set up, test, sell"></p>
+Every figure comes from the toolkit, worked out from your inputs. A real run for a ₹4,999-a-month service:
 
 ```
-/plugin marketplace add Dhawansumit/business-crew
+$ biz.py numbers --price 4999 --unit-cost 800 --fixed 60000 --units 8 --growth 15
+
+  one sale        ₹4,999.00 price - ₹800.00 direct cost = ₹4,199.00 (84% margin)
+  break-even      14.3 sales a month (about 0.5 a day)
+  ...
+  cash you need   ₹1,23,510 (the lowest point of the cash line)
 ```
 
+And the sales board, a month later:
+
 ```
-/plugin install business-crew@business-crew
+$ biz.py forecast
+
+  commit       ₹12,00,000   (won + contracts out)
+  likely       ₹10,12,500   (each open deal weighted by its stage)
+  best case    ₹13,95,000   (every open deal closes)
 ```
 
-Then add the packs you need:
-
-<table><tr><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-validate"><img src="https://img.shields.io/badge/Validate-9%20skills-4f46e5?style=for-the-badge" alt="Validate"></a><br><br>Test the idea: market, price, numbers, offer, plan<br><br><code>/plugin install business-crew-validate@business-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-sell"><img src="https://img.shields.io/badge/Sell-8%20skills-16a34a?style=for-the-badge" alt="Sell"></a><br><br>Get customers: leads, pitch, follow-up, close<br><br><code>/plugin install business-crew-sell@business-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-fund"><img src="https://img.shields.io/badge/Fund-8%20skills-7c3aed?style=for-the-badge" alt="Fund"></a><br><br>Raise money: model, deck, investors, terms<br><br><code>/plugin install business-crew-fund@business-crew</code></td></tr></table>
-
-Type **`/biz`** once to set up your profile. Then just ask:
-
-> *"I have a business idea, take me through it step by step"*
->
-> *"what should I focus on in sales this week?"*
->
-> *"find me 20 prospects and write the first email"*
->
-> *"should I raise money, and how much?"*
-
-## 🧑‍🤝‍🧑 Meet your crew
-
-<p align="center"><img src="assets/crew.svg" width="100%" alt="The cross-pack skills and the two packs"></p>
+## What's inside
 
 | Skill | What it does |
 |---|---|
-| `/biz-start` | Walks an idea from "I have an idea" to a priced, tested offer and a business plan, with go, change or stop at every step. |
-| `/biz-week` | A ten-minute weekly review: replies waiting, follow-ups due, stuck deals, the month's forecast, investors if you are raising, three moves. |
-| `/biz` | Your profile, today's to-do list from the sales board, and which skill to use next. |
+| `/biz` | Your profile (what you sell, to whom, price, currency, country), today's to-do list, and which skill to use next. |
+| `/biz-start` | Walks an idea step by step to a priced, tested offer and a business plan, with go, change or stop at every step. |
+| `/biz-week` | A ten-minute weekly review: replies waiting, follow-ups due, stuck deals, the month's forecast, investors if raising, three moves. |
 
-## 💡 Why founders pick it
+## Install
 
-<table>
-<tr><td width="33%" valign="top"><h3>🧭 A guided path</h3>From idea to tested plan, one step at a time.</td><td width="33%" valign="top"><h3>💰 Honest numbers</h3>Prices from real spend, break-even from your inputs.</td><td width="33%" valign="top"><h3>📋 A sales board</h3>Every deal and follow-up in one file, no CRM needed.</td></tr>
-<tr><td width="33%" valign="top"><h3>✉️ Drafts you approve</h3>Emails, proposals and contracts; you send them.</td><td width="33%" valign="top"><h3>🌍 Any country, any currency</h3>Rupees, dollars, euros: your language too.</td><td width="33%" valign="top"><h3>🔒 Private and free</h3>No logins, no API keys, nothing uploaded.</td></tr>
-</table>
+In Claude Code:
 
-## 🛡️ Safe by design
-
-- **Drafts only.** Nothing is emailed, posted or sent without you. You send from your own account.
-- **No payments created for you.** The crew writes prices and terms; you create invoices or payment links yourself.
-- **Contracts are drafts**, stamped "not legal advice"; have a qualified lawyer review before signing.
-- **Cold emails follow anti-spam basics:** public business information only, your real name and address, an easy opt-out, no tricks. Every cold email passes a check before you see it. Local rules differ, so check yours.
-- **Raising money stays private.** Investor outreach is one to one, never a public offer of shares; rules differ by country, so talk to a lawyer before you take money. Term sheet help is maths and plain English, not legal advice.
-- **Simulations are labelled.** Simulated buyers and review panels are rehearsals, never proof. Only real buyers paying real money count.
-- **Honest numbers.** No invented customers, results or market figures. Estimates show their working.
-
-## 🖥️ Where it works
-
-| Where | Works? |
-|---|---|
-| **Claude Code** in the terminal, the Claude desktop app (Code tab), VS Code or JetBrains, on **Windows, Mac or Linux** | ✅ Everything, including your profile and sales board |
-| **Claude Code on the web** (claude.ai/code) | ⚠️ Add the plugin from your claude.ai plugin settings; your profile and board are not kept on your computer |
-| **Claude chat** in the browser or desktop app (upload skills as a ZIP) | ⚠️ Advice and drafts work; your profile and board are not remembered between chats |
-| **Phone apps** | ❌ Not supported for setup |
-
-## ❓ FAQ
-
-<details>
-<summary><b>Does it send emails or charge customers?</b></summary>
-
-No. It drafts emails, proposals and contracts and keeps your sales board. You send, invoice and sign yourself.
-</details>
-
-<details>
-<summary><b>Does it work outside the US? In my currency?</b></summary>
-
-Yes. Set your country and currency once (any currency; rupees are shown as 12,00,000). Drafts follow your language.
-</details>
-
-<details>
-<summary><b>Do I need a CRM or any accounts?</b></summary>
-
-No. The sales board is a simple file on your computer. No logins, no API keys.
-</details>
-
-<details>
-<summary><b>Is the market research real?</b></summary>
-
-Facts come from public sources and are cited. Anything estimated is labelled with the working shown. Simulated
-buyers are a rehearsal to sharpen the pitch, not evidence that people will pay.
-</details>
-
-## 🛠️ For maintainers
-
-```bash
-python3 -m unittest discover tests     # run the tests
-python3 scripts/sync.py                # copy the shared toolkit into the other repos
-python3 scripts/make_visuals.py        # rebuild the README visuals
-python3 scripts/make_readmes.py        # rebuild all three READMEs
+```
+/plugin marketplace add Dhawansumit/business-crew
+/plugin install business-crew@business-crew
+/plugin install business-crew-validate@business-crew
+/plugin install business-crew-sell@business-crew
+/plugin install business-crew-fund@business-crew
 ```
 
-## 📺 Tutorials
+Then type `/biz` once and answer a few questions about what you sell. Every Business Crew skill reads that profile.
 
-Video walkthroughs are coming soon and will be linked here.
+## The rules it follows
 
-<br>
+1. Drafts only. You send every email, proposal and contract from your own account.
+2. No payments created for you. It writes prices and terms; you invoice.
+3. Honest numbers. No invented customers, results or market figures; estimates show their working.
+4. Simulations are labelled. A simulated buyer panel is a rehearsal, never proof.
+5. Cold email follows anti-spam basics: public business information, your real name and address, an easy opt-out.
+6. Raising money stays private and one to one. Contracts and term sheets are drafts, not legal advice.
 
-<p align="center"><sub>Business Crew gives drafts and analysis, not legal, tax or financial advice. MIT licensed. See <a href="LICENSE">LICENSE</a>.</sub></p>
+## Questions
+
+**Does it work outside the US?** Yes. Any country, any currency; rupees show as 12,00,000.
+
+**Do I need all four packs?** No. Start with this hub and the pack you need now; add the others later.
+
+**Do I need a CRM?** No. The sales board is one file on your computer.
+
+## Part of Business Crew
+
+| Pack | For |
+|---|---|
+| **Hub** | your profile, the guided path, the weekly review |
+| [Validate](https://github.com/Dhawansumit/business-crew-validate) | test the idea before you spend |
+| [Sell](https://github.com/Dhawansumit/business-crew-sell) | find, follow up, close |
+| [Fund](https://github.com/Dhawansumit/business-crew-fund) | raise when the numbers say so |
+
+All four share one profile, one sales board and one toolkit (`skills/biz/bin/biz.py`, plain Python, nothing to install).
+
+---
+
+MIT licence, see [LICENSE](LICENSE) · Drafts and analysis, not legal, tax or financial advice.
