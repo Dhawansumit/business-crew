@@ -35,7 +35,7 @@ def frame(cx, cy, cw, ch, title, note):
             f'{esc(note)}</text>')
 
 
-def line_chart(spec, accent, cx=840, cy=130, cw=376, ch=270):
+def line_chart(spec, accent, cx=840, cy=104, cw=376, ch=270):
     vals, lo, hi = spec["values"], spec["lo"], spec["hi"]
     n = len(vals)
     Y = lambda v: cy + ch - (v - lo) / (hi - lo) * ch
@@ -64,7 +64,7 @@ def line_chart(spec, accent, cx=840, cy=130, cw=376, ch=270):
     return "\n".join(o)
 
 
-def bar_chart(spec, accent, cx=840, cy=130, cw=376, ch=270):
+def bar_chart(spec, accent, cx=840, cy=104, cw=376, ch=270):
     """Horizontal bars: label on the left, value at the end of the bar."""
     o = [frame(cx, cy, cw, ch, spec["title"], spec["note"])]
     rows = spec["rows"]
@@ -86,27 +86,27 @@ def bar_chart(spec, accent, cx=840, cy=130, cw=376, ch=270):
 
 
 def banner(p):
-    W, H = 1280, 480
+    W, H = 1280, 490
     a = p["accent"]
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-label="{esc(p["label"])}: {esc(p["head"][0])} {esc(p["head"][1])}">',
          f'<rect width="{W}" height="{H}" fill="{CREAM}"/>', f'<rect width="{W}" height="8" fill="{a}"/>',
-         f'<text x="64" y="70" font-family="{SANS}" font-size="13" font-weight="700" fill="{a}" letter-spacing="3">'
-         f'{esc(p["label"].upper())}</text>',
-         f'<text x="{64 + len(p["label"]) * 10.9 + 22:.0f}" y="70" font-family="{SANS}" font-size="13" fill="{MUTED}" '
-         f'letter-spacing="3">·  {esc(p["kicker"].upper())}</text>',
-         f'<line x1="64" y1="88" x2="{W - 64}" y2="88" stroke="{RULE}"/>',
-         f'<text x="62" y="156" font-family="{SERIF}" font-size="46" fill="{INK}">{esc(p["head"][0])}</text>',
-         f'<text x="62" y="210" font-family="{SERIF}" font-size="46" font-style="italic" fill="{INK}">{esc(p["head"][1])}</text>']
+         f'<text x="62" y="138" font-family="{SERIF}" font-size="48" fill="{INK}">{esc(p["head"][0])}</text>',
+         f'<text x="62" y="194" font-family="{SERIF}" font-size="48" font-style="italic" fill="{INK}">{esc(p["head"][1])}</text>',
+         # the pack's name signs the page at the foot, like a report's masthead line, not as a label over the headline
+         f'<line x1="64" y1="446" x2="{W - 64}" y2="446" stroke="{RULE}"/>',
+         f'<text x="64" y="468" font-family="{SERIF}" font-size="15" font-style="italic" fill="{a}">{esc(p["label"])}</text>',
+         f'<text x="{W - 64}" y="468" font-family="{SANS}" font-size="12.5" fill="{MUTED}" text-anchor="end">'
+         f'{esc(p["kicker"])}  ·  free, MIT, no API keys</text>']
     for i, line in enumerate(p["sub"]):
-        o.append(f'<text x="64" y="{258 + i * 26}" font-family="{SANS}" font-size="17" fill="{MUTED}">{esc(line)}</text>')
+        o.append(f'<text x="64" y="{244 + i * 26}" font-family="{SANS}" font-size="17" fill="{MUTED}">{esc(line)}</text>')
     for i, (lab, val, note, color) in enumerate(p["kpis"]):
         x = 64 + i * 200
-        o.append(fade(i, f'<line x1="{x}" y1="336" x2="{x}" y2="420" stroke="{RULE}" stroke-width="2"/>'
-                         f'<text x="{x + 16}" y="356" font-family="{SANS}" font-size="11" font-weight="700" fill="{MUTED}" '
+        o.append(fade(i, f'<line x1="{x}" y1="318" x2="{x}" y2="402" stroke="{RULE}" stroke-width="2"/>'
+                         f'<text x="{x + 16}" y="338" font-family="{SANS}" font-size="11" font-weight="700" fill="{MUTED}" '
                          f'letter-spacing="1.5">{esc(lab)}</text>'
-                         f'<text x="{x + 16}" y="394" font-family="{SERIF}" font-size="30" fill="{color or INK}">{esc(val)}</text>'
-                         f'<text x="{x + 16}" y="416" font-family="{SANS}" font-size="12.5" fill="{MUTED}">{esc(note)}</text>'))
+                         f'<text x="{x + 16}" y="376" font-family="{SERIF}" font-size="30" fill="{color or INK}">{esc(val)}</text>'
+                         f'<text x="{x + 16}" y="398" font-family="{SANS}" font-size="12.5" fill="{MUTED}">{esc(note)}</text>'))
     o.append(line_chart(p["chart"], a) if p["chart"]["kind"] == "line" else bar_chart(p["chart"], a))
     o.append("</svg>")
     return "\n".join(o)
@@ -163,7 +163,7 @@ PACKS = {
                     ("MONTH 6", "Raise, if it fits", "model, deck, investors", "#7c3aed")],
     },
     "business-crew-validate": {
-        "label": "Business Crew Validate", "kicker": "test it first", "accent": "#4338ca",
+        "label": "Business Crew Validate", "kicker": "Test it first", "accent": "#4338ca",
         "head": ("Know if it will sell,", "before you spend a rupee."),
         "sub": ["What buyers already pay, an honest panel, the right price,",
                 "the break-even point and an offer people can say yes to."],
@@ -179,7 +179,7 @@ PACKS = {
                     ("WEEK 2", "The plan", "biz-plan", None)],
     },
     "business-crew-sell": {
-        "label": "Business Crew Sell", "kicker": "win customers", "accent": GREEN,
+        "label": "Business Crew Sell", "kicker": "Win customers", "accent": GREEN,
         "head": ("Find them, follow up,", "and close, without the chaos."),
         "sub": ["Prospects from public sources, short honest emails, a sales board,",
                 "follow-ups that stop on time, proposals and contracts the same day."],
@@ -194,7 +194,7 @@ PACKS = {
                     ("AFTER A CALL", "Proposal", "biz-proposal", None), ("ON A YES", "Contract", "biz-contract", None)],
     },
     "business-crew-fund": {
-        "label": "Business Crew Fund", "kicker": "raise when it fits", "accent": "#7c3aed",
+        "label": "Business Crew Fund", "kicker": "Raise when it fits", "accent": "#7c3aed",
         "head": ("Raise money only", "when the numbers say so."),
         "sub": ["Whether to raise, the model, the deck, the right investors,",
                 "the terms explained and the updates after."],
