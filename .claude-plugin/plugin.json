@@ -1,7 +1,7 @@
 {
   "name": "business-crew",
-  "description": "Business Crew: your AI business team inside Claude. From idea to first paying customers to steady sales, with a guided idea-to-plan path, a weekly sales review and the shared biz toolkit. Any country, any currency, no API keys.",
-  "version": "1.0.0",
+  "description": "Business Crew: your AI business team inside Claude. From idea to paying customers to funding, with a guided idea-to-plan path, a weekly review and the shared biz toolkit. Any country, any currency, no API keys.",
+  "version": "1.1.0",
   "author": {
     "name": "Business Crew",
     "url": "https://github.com/Dhawansumit"

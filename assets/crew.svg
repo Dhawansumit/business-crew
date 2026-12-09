@@ -10,37 +10,46 @@
 </style><defs>
 <linearGradient id="cg" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0.00" stop-color="#f59e0b"/><stop offset="0.50" stop-color="#ef4444"/><stop offset="1.00" stop-color="#8b5cf6"/></linearGradient>
 </defs>
-<rect x="18.0" y="22" width="402.6666666666667" height="6" rx="3" fill="url(#cg)"/>
+<rect x="18.0" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
 <text class="g" x="18.0" y="62" fill="#ea580c">ACROSS</text>
-<text x="420.6666666666667" y="62" font-size="12" fill="var(--muted)" text-anchor="end">3</text>
-<rect class="card" x="18.0" y="80" width="402.6666666666667" height="70" rx="14"/>
+<text x="315.5" y="62" font-size="12" fill="var(--muted)" text-anchor="end">3</text>
+<rect class="card" x="18.0" y="80" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:0.0s" x="18.0" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
 <text class="n" x="36.0" y="110">/biz-start</text>
 <text class="d" x="36.0" y="132">idea to plan, guided</text>
-<rect class="card" x="18.0" y="164" width="402.6666666666667" height="70" rx="14"/>
+<rect class="card" x="18.0" y="164" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:0.6s" x="18.0" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
 <text class="n" x="36.0" y="194">/biz-week</text>
-<text class="d" x="36.0" y="216">weekly sales review</text>
-<rect class="card" x="18.0" y="248" width="402.6666666666667" height="70" rx="14"/>
+<text class="d" x="36.0" y="216">weekly review</text>
+<rect class="card" x="18.0" y="248" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:1.2s" x="18.0" y="248" width="4" height="70" rx="2" fill="url(#cg)"/>
 <text class="n" x="36.0" y="278">/biz</text>
 <text class="d" x="36.0" y="300">profile + today</text>
-<rect x="438.6666666666667" y="22" width="402.6666666666667" height="6" rx="3" fill="url(#cg)"/>
-<text class="g" x="438.6666666666667" y="62" fill="#ea580c">VALIDATE</text>
-<rect class="card" x="438.6666666666667" y="80" width="402.6666666666667" height="70" rx="14"/>
-<rect class="shine" style="animation-delay:1.3s" x="438.6666666666667" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="n" x="456.6666666666667" y="110">11 skills</text>
-<text class="d" x="456.6666666666667" y="132">market, price, numbers</text>
-<rect class="card" x="438.6666666666667" y="164" width="402.6666666666667" height="70" rx="14"/>
-<rect class="shine" style="animation-delay:1.9s" x="438.6666666666667" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="d" x="456.6666666666667" y="205">offer, brand, launch, plan</text>
-<rect x="859.3333333333334" y="22" width="402.6666666666667" height="6" rx="3" fill="url(#cg)"/>
-<text class="g" x="859.3333333333334" y="62" fill="#ea580c">SELL</text>
-<rect class="card" x="859.3333333333334" y="80" width="402.6666666666667" height="70" rx="14"/>
-<rect class="shine" style="animation-delay:2.6s" x="859.3333333333334" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="n" x="877.3333333333334" y="110">11 skills</text>
-<text class="d" x="877.3333333333334" y="132">leads, pitch, board</text>
-<rect class="card" x="859.3333333333334" y="164" width="402.6666666666667" height="70" rx="14"/>
-<rect class="shine" style="animation-delay:3.2s" x="859.3333333333334" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="d" x="877.3333333333334" y="205">follow-ups, proposals, contracts</text>
+<rect x="333.5" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
+<text class="g" x="333.5" y="62" fill="#ea580c">VALIDATE</text>
+<rect class="card" x="333.5" y="80" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:1.3s" x="333.5" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="351.5" y="110">9 skills</text>
+<text class="d" x="351.5" y="132">market, price, numbers</text>
+<rect class="card" x="333.5" y="164" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:1.9s" x="333.5" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="d" x="351.5" y="205">offer, brand, launch, plan</text>
+<rect x="649.0" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
+<text class="g" x="649.0" y="62" fill="#ea580c">SELL</text>
+<rect class="card" x="649.0" y="80" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:2.6s" x="649.0" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="667.0" y="110">8 skills</text>
+<text class="d" x="667.0" y="132">leads, pitch, board</text>
+<rect class="card" x="649.0" y="164" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:3.2s" x="649.0" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="d" x="667.0" y="205">follow-ups, proposals, contracts</text>
+<rect x="964.5" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
+<text class="g" x="964.5" y="62" fill="#ea580c">FUND</text>
+<rect class="card" x="964.5" y="80" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:3.9s" x="964.5" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="982.5" y="110">8 skills</text>
+<text class="d" x="982.5" y="132">model, deck, investors</text>
+<rect class="card" x="964.5" y="164" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:4.5s" x="964.5" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="d" x="982.5" y="205">terms, data room, updates</text>
 </svg>

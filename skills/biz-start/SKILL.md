@@ -39,16 +39,19 @@ ls ~/.claude/business/plan/ 2>/dev/null
 |---|---|---|---|
 | 1 | `biz` setup | What is it, for whom, at what price, where? | the user cannot name a specific buyer |
 | 2 | `biz-market` | Do buyers already spend money on this problem? | nobody pays anything for it today |
-| 3 | `biz-review` | What would sceptics poke holes in? | the panel says stop and the user agrees |
-| 4 | `biz-buyers` | How might buyers react, and what will they object to? | almost nobody would buy, even when simulated |
-| 5 | `biz-pricing` | What price makes the yes easy and still pays? | no price covers the direct cost |
-| 6 | `biz-numbers` | When does it break even, how much cash is needed? | the cash needed is far beyond the user's means |
-| 7 | `biz-offer` | What exactly do they get, and can they get a refund? | the offer fails `check offer` and cannot be fixed |
-| 8 | `biz-demo` | Can we show it before it exists? (optional) | |
-| 9 | `biz-launch` | What is the cheapest real test with real money? | |
-| 10 | `biz-plan` | One document with everything, and the gaps | |
+| 3 | `biz-panel` | What would sceptics poke holes in, and how might buyers react? | the panel says stop, or almost nobody would buy even when simulated |
+| 4 | `biz-pricing` | What price makes the yes easy and still pays? | no price covers the direct cost |
+| 5 | `biz-numbers` | When does it break even, how much cash is needed? | the cash needed is far beyond the user's means |
+| 6 | `biz-offer` | What exactly do they get, and can they get a refund? | the offer fails `check offer` and cannot be fixed |
+| 7 | `biz-demo` | Can we show it before it exists? (optional) | |
+| 8 | `biz-launch` | How does it run on day one, and what is the cheapest real test with real money? | |
+| 9 | `biz-plan` | One document with everything, and the gaps | |
 
-After step 10, hand over to the sell side: `biz-leads` to build the first list
+If the cash needed is more than the user can fund, offer the optional branch:
+`biz-raise` decides whether raising money makes sense at all, before any deck
+or investor list.
+
+After step 9, hand over to the sell side: `biz-leads` to build the first list
 and `biz-pitch` to reach out, or `crew-everywhere` from Creator Crew for launch
 posts if it is installed.
 
@@ -59,7 +62,7 @@ and roughly how long it takes. At the end of each step, the skill's hand-over
 block plus:
 
 ```
-PATH        step 5 of 10 done: price set
+PATH        step 4 of 9 done: price set
 NEXT        biz-numbers: does the money work at this price?
 ```
 
@@ -71,8 +74,8 @@ first missing section.
 
 ## Honest guardrails for the whole path
 
-- Steps 3 and 4 are simulations. Say so at the start and in the summary. Only
-  step 9 (real buyers, real money) is evidence.
+- Step 3 is a simulation. Say so at the start and in the summary. Only
+  the real-money test in step 8 is evidence.
 - A "stop" is a good outcome. If the market or the numbers say no, say it
   plainly and suggest what to change, or a different angle on the idea.
 - Never invent market figures, competitors or proof to keep the path moving.

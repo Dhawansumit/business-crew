@@ -44,6 +44,7 @@ SAFE = """- **Drafts only.** Nothing is emailed, posted or sent without you. You
 - **No payments created for you.** The crew writes prices and terms; you create invoices or payment links yourself.
 - **Contracts are drafts**, stamped "not legal advice"; have a qualified lawyer review before signing.
 - **Cold emails follow anti-spam basics:** public business information only, your real name and address, an easy opt-out, no tricks. Every cold email passes a check before you see it. Local rules differ, so check yours.
+- **Raising money stays private.** Investor outreach is one to one, never a public offer of shares; rules differ by country, so talk to a lawyer before you take money. Term sheet help is maths and plain English, not legal advice.
 - **Simulations are labelled.** Simulated buyers and review panels are rehearsals, never proof. Only real buyers paying real money count.
 - **Honest numbers.** No invented customers, results or market figures. Estimates show their working."""
 
@@ -76,21 +77,19 @@ buyers are a rehearsal to sharpen the pitch, not evidence that people will pay.
 PACKS = {
     "business-crew-validate": {
         "name": "Validate", "color": "4f46e5",
-        "pitch": "11 Claude skills that test a business idea before you spend money: what people already pay for, an honest review, simulated buyers, the price, the numbers, the offer, the brand and a dated launch plan.",
+        "pitch": "9 Claude skills that test a business idea before you spend money: what people already pay for, a panel of sceptics and simulated buyers, the price, the numbers, the offer, the brand and a dated launch plan.",
         "prompts": ["is my idea for a website care service for clinics any good?",
                     "what should I charge, and how many clients do I need to break even?",
                     "write an offer my first customers can say yes to",
                     "turn everything into a business plan PDF"],
         "skills": [("Find", "biz-market", "Problems buyers already pay to solve, ranked by what they spend, plus a competitor map with sources."),
-                   ("Find", "biz-review", "A simulated review panel scores the idea, names the biggest risk and the change that fixes it."),
-                   ("Find", "biz-buyers", "Simulated buyers react to your pitch: who would buy, what they object to, what price feels right."),
+                   ("Find", "biz-panel", "A simulated panel: sceptics score the idea and name the fix, then buyers react, object and name a fair price."),
                    ("Shape", "biz-pricing", "Three prices from what buyers spend today, checked against competitors and your margin."),
                    ("Shape", "biz-numbers", "Profit per sale, break-even, cash needed and a month-by-month view."),
                    ("Shape", "biz-offer", "What they get, the price, the timeline and refund terms, checked for honesty."),
                    ("Build", "biz-brand", "Name ideas with the domain and trademark checks to run, your promise, voice and colours."),
-                   ("Build", "biz-ops", "How the business runs on day one: tools, costs, routines and what to check with an accountant."),
                    ("Build", "biz-demo", "A clickable demo page with sample data, to show the idea before it exists."),
-                   ("Launch", "biz-launch", "A dated plan that starts with a cheap real-money test, exported to your calendar."),
+                   ("Launch", "biz-launch", "Day-one operations (tools, costs, routines, what to check with an accountant), then a dated launch that starts with a real-money test."),
                    ("Launch", "biz-plan", "Everything compiled into one business plan (Markdown, web page and PDF).")],
         "why": [("💰", "Starts from real spend", "Prices anchored on what buyers already pay for the problem."),
                 ("📈", "Numbers you can trust", "Break-even, cash needed and payback from your own inputs."),
@@ -101,21 +100,18 @@ PACKS = {
     },
     "business-crew-sell": {
         "name": "Sell", "color": "16a34a",
-        "pitch": "11 Claude skills that find and close customers: prospects from public sources, short honest pitches, a sales board, follow-ups that stop at the right time, proposals and contract drafts as PDFs, a forecast, win-backs and approved case studies.",
+        "pitch": "8 Claude skills that find and close customers: prospects from public sources, research and short honest pitches, a sales board with a forecast, follow-ups and win-backs that stop at the right time, proposals and contract drafts as PDFs, and approved case studies.",
         "prompts": ["find 20 dental clinics in Pune whose booking page breaks on mobile",
                     "write a short cold email to the clinic owner",
                     "who do I follow up with today?",
                     "turn my call notes into a proposal PDF"],
         "skills": [("Find", "biz-leads", "Prospects that fit your customer, from public business sources, with the gap you can fix."),
-                   ("Find", "biz-research", "A one-page brief before every call: what they do, likely pains, who decides, what to ask."),
-                   ("Find", "biz-pitch", "A short, personal cold email to the right person, checked for spam and anti-spam basics."),
-                   ("Follow up", "biz-board", "Your sales board: every deal, stage, note and next step, in one file."),
-                   ("Follow up", "biz-followup", "Who replied, who is due, who to stop. Drafts you approve, dates in your calendar."),
+                   ("Find", "biz-pitch", "A one-page brief on the company and who decides, then a short, personal cold email checked for spam and anti-spam basics."),
+                   ("Follow up", "biz-board", "Your sales board: every deal, stage and next step in one file, plus what will close this month."),
+                   ("Follow up", "biz-followup", "Who replied, who is due, who to stop, and one respectful message to revive quiet deals later."),
                    ("Follow up", "biz-objections", "Honest answers to price, timing and trust objections, and knowing when to stop."),
                    ("Close", "biz-proposal", "A priced proposal from your call notes, the same day, as a PDF."),
                    ("Close", "biz-contract", "A plain-English services agreement draft, stamped not legal advice."),
-                   ("Close", "biz-forecast", "What will close this month: won, commit, likely and best case."),
-                   ("Grow", "biz-winback", "One respectful message to revive deals that went quiet."),
                    ("Grow", "biz-casestudy", "A before-and-after from a happy customer, used only after they approve the exact text.")],
         "why": [("🎯", "Quality leads", "Fewer, better prospects, each with a gap you can actually fix."),
                 ("✉️", "Emails that get read", "Short, personal, and checked before you send them."),
@@ -127,14 +123,39 @@ PACKS = {
 }
 
 
+PACKS["business-crew-fund"] = {
+    "name": "Fund", "color": "7c3aed",
+    "pitch": "8 Claude skills for raising money, only when it makes sense: should you raise at all, market size and a 36-month model, a pitch deck that checks its own numbers, the right investors from public sources, intros and outreach, pitch practice, term sheets and the data room, and monthly investor updates.",
+    "prompts": ["should I raise money now, or keep growing from revenue?",
+                "build my financial model and tell me my runway",
+                "turn my plan into a 10-slide pitch deck",
+                "explain this term sheet and what I would own after the round"],
+    "skills": [("Decide", "biz-raise", "Should you raise at all? Revenue, grants, loans, angels or funds, with a go, not yet or no and the right amount."),
+               ("Prove", "biz-model", "Market size with a source on every number, then a 36-month model: runway, break-even, unit economics, use of funds."),
+               ("Prove", "biz-deck", "A 10 to 12 slide pitch deck in your colours, with every number traced to your plan. Saves to PDF."),
+               ("Reach", "biz-investors", "Investors who fit your stage, sector, cheque size and country, ranked with reasons and a source link."),
+               ("Reach", "biz-intro", "Warm intro requests and short, personal outreach you send yourself, on an investor board with follow-ups."),
+               ("Reach", "biz-pitchprep", "Practise the hard questions with your own numbers, get graded answers and a plan for the call."),
+               ("Close", "biz-close", "SAFEs, notes and priced rounds in plain English with the dilution maths, a term sheet scan, and your data room."),
+               ("After", "biz-updates", "A monthly investor update with growth and runway, plus a short version for investors who said not now.")],
+    "why": [("🧭", "Raise only if it makes sense", "It starts by asking whether you should raise at all."),
+            ("📈", "A model investors trust", "Runway, break-even and unit economics from your own numbers."),
+            ("🖼️", "A deck that checks itself", "Word count, use of funds and every number traced to your plan."),
+            ("🎯", "The right investors", "Ranked by fit with a source for every fact, for your country."),
+            ("⚖️", "Terms in plain English", "Dilution maths and the clauses to ask a lawyer about."),
+            ("🔒", "Private by design", "One-to-one outreach you send yourself. Nothing uploaded.")],
+}
+
+
 def render(repo, p):
     groups = {}
     for g, n, d in p["skills"]:
         groups.setdefault(g, []).append((n, d))
     table = "\n".join(f"| **{g}** | `/{n}` | {d} |" if i == 0 else f"| | `/{n}` | {d} |"
                       for g, items in groups.items() for i, (n, d) in enumerate(items))
-    other = "business-crew-sell" if repo.endswith("validate") else "business-crew-validate"
-    other_name = "Sell" if repo.endswith("validate") else "Validate"
+    others = [(r, n) for r, n in (("business-crew-validate", "Validate"), ("business-crew-sell", "Sell"),
+                                   ("business-crew-fund", "Fund")) if r != repo]
+    better = " or ".join(f"**[Business Crew {n}](https://github.com/{OWNER}/{r})**" for r, n in others)
     return f"""<p align="center">
   <img src="assets/hero.svg" width="100%" alt="Business Crew {p['name']}">
 </p>
@@ -188,7 +209,7 @@ Then type **`/biz`** once: what you sell, to whom, your price, currency and coun
 
 ## 🤝 Better together
 
-Pair it with **[Business Crew {other_name}](https://github.com/{OWNER}/{other})**, or install everything from the
+Pair it with {better}, or install everything from the
 **[Business Crew hub](https://github.com/{OWNER}/business-crew)**: one profile, shared by every skill.
 
 ## 🖥️ Where it works
@@ -217,11 +238,12 @@ Video walkthroughs are coming soon and will be linked here.
 
 def render_hub():
     cards = "".join(
-        f'<td width="50%" align="center" valign="top"><a href="https://github.com/{OWNER}/{r}">'
-        f'<img src="https://img.shields.io/badge/{n}-11%20skills-{c}?style=for-the-badge" alt="{n}"></a>'
+        f'<td width="33%" align="center" valign="top"><a href="https://github.com/{OWNER}/{r}">'
+        f'<img src="https://img.shields.io/badge/{n}-{k}%20skills-{c}?style=for-the-badge" alt="{n}"></a>'
         f"<br><br>{d}<br><br><code>/plugin install {r}@business-crew</code></td>"
-        for r, n, c, d in [("business-crew-validate", "Validate", "4f46e5", "Test the idea: market, price, numbers, offer, plan"),
-                           ("business-crew-sell", "Sell", "16a34a", "Get customers: leads, pitch, follow-up, close")])
+        for r, n, c, d, k in [("business-crew-validate", "Validate", "4f46e5", "Test the idea: market, price, numbers, offer, plan", "9"),
+                              ("business-crew-sell", "Sell", "16a34a", "Get customers: leads, pitch, follow-up, close", "8"),
+                              ("business-crew-fund", "Fund", "7c3aed", "Raise money: model, deck, investors, terms", "8")])
     why = why_table([("🧭", "A guided path", "From idea to tested plan, one step at a time."),
                      ("💰", "Honest numbers", "Prices from real spend, break-even from your inputs."),
                      ("📋", "A sales board", "Every deal and follow-up in one file, no CRM needed."),
@@ -233,7 +255,7 @@ def render_hub():
 </p>
 
 {badges('ea580c')}
-<p align="center"><b>Test an idea. Price it. Find customers. Close them.<br>
+<p align="center"><b>Test an idea. Price it. Find customers. Raise money when it makes sense.<br>
 Your AI business team inside Claude, with honest numbers at every step. You approve everything.</b></p>
 
 <br>
@@ -262,7 +284,8 @@ Type **`/biz`** once to set up your profile. Then just ask:
 
 {prompts(["I have a business idea, take me through it step by step",
           "what should I focus on in sales this week?",
-          "find me 20 prospects and write the first email"])}
+          "find me 20 prospects and write the first email",
+          "should I raise money, and how much?"])}
 
 ## 🧑‍🤝‍🧑 Meet your crew
 
@@ -271,7 +294,7 @@ Type **`/biz`** once to set up your profile. Then just ask:
 | Skill | What it does |
 |---|---|
 | `/biz-start` | Walks an idea from "I have an idea" to a priced, tested offer and a business plan, with go, change or stop at every step. |
-| `/biz-week` | A ten-minute weekly sales review: replies waiting, follow-ups due, stuck deals, the month's forecast, three moves. |
+| `/biz-week` | A ten-minute weekly review: replies waiting, follow-ups due, stuck deals, the month's forecast, investors if you are raising, three moves. |
 | `/biz` | Your profile, today's to-do list from the sales board, and which skill to use next. |
 
 ## 💡 Why founders pick it

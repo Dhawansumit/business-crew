@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "business-crew",
-  "description": "Business Crew: idea to customers to sales",
+  "description": "Business Crew: idea to customers to funding",
   "owner": {
     "name": "Business Crew",
     "url": "https://github.com/Dhawansumit"
@@ -9,14 +9,14 @@
   "plugins": [
     {
       "name": "business-crew",
-      "description": "Business Crew: your AI business team inside Claude. From idea to first paying customers to steady sales, with a guided idea-to-plan path, a weekly sales review and the shared biz toolkit. Any country, any currency, no API keys.",
+      "description": "Business Crew: your AI business team inside Claude. From idea to paying customers to funding, with a guided idea-to-plan path, a weekly review and the shared biz toolkit. Any country, any currency, no API keys.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/Dhawansumit/business-crew"
     },
     {
       "name": "business-crew-validate",
-      "description": "Eleven Claude skills plus the shared biz toolkit that test a business idea before you spend money: problems buyers already pay for, competitor map, an honest review panel, simulated buyers, pricing from current spend, unit economics and cash, an offer that passes honesty checks, brand, operations, a dated launch with a real-money test, a clickable demo and a compiled business plan.",
+      "description": "Nine Claude skills plus the shared biz toolkit that test a business idea before you spend money: problems buyers already pay for and a competitor map, a simulated panel of sceptics and buyers, pricing from current spend, unit economics and cash, an offer that passes honesty checks, brand, day-one operations and a dated launch with a real-money test, a clickable demo and a compiled business plan.",
       "source": {
         "source": "github",
         "repo": "Dhawansumit/business-crew-validate"
@@ -26,13 +26,23 @@
     },
     {
       "name": "business-crew-sell",
-      "description": "Eleven Claude skills plus the shared biz toolkit that find and close customers: prospect lists from public sources, pre-call research, short compliant cold emails, a sales board, follow-up rules with calendar export, honest objection answers, priced proposals and contract drafts as PDFs, a monthly forecast, win-backs and approved case studies.",
+      "description": "Eight Claude skills plus the shared biz toolkit that find and close customers: prospect lists from public sources, pre-call research and short compliant cold emails, a sales board with a monthly forecast, follow-ups and win-backs with calendar export, honest objection answers, priced proposals and contract drafts as PDFs, and approved case studies.",
       "source": {
         "source": "github",
         "repo": "Dhawansumit/business-crew-sell"
       },
       "category": "productivity",
       "homepage": "https://github.com/Dhawansumit/business-crew-sell"
+    },
+    {
+      "name": "business-crew-fund",
+      "description": "Eight Claude skills plus the shared biz toolkit for raising money: whether to raise at all, market size and a 36-month model, a pitch deck, a ranked investor list from public sources, intro and outreach drafts with an investor board, pitch practice, term sheet maths and a data room, and monthly investor updates. Not legal or financial advice.",
+      "source": {
+        "source": "github",
+        "repo": "Dhawansumit/business-crew-fund"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/business-crew-fund"
     }
   ]
 }

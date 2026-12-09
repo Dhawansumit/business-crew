@@ -11,7 +11,7 @@ import sys
 
 HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HUB)
-REPOS = ["business-crew-validate", "business-crew-sell"]
+REPOS = ["business-crew-validate", "business-crew-sell", "business-crew-fund"]
 SHARED = [os.path.join("skills", "biz"), "tests", "LICENSE", os.path.join(".github", "workflows", "tests.yml")]
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
 

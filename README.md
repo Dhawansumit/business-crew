@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/tests-Windows%20%7C%20Mac%20%7C%20Linux-22c55e" alt="Tested">
 </p>
 
-<p align="center"><b>Test an idea. Price it. Find customers. Close them.<br>
+<p align="center"><b>Test an idea. Price it. Find customers. Raise money when it makes sense.<br>
 Your AI business team inside Claude, with honest numbers at every step. You approve everything.</b></p>
 
 <br>
@@ -39,7 +39,7 @@ Your AI business team inside Claude, with honest numbers at every step. You appr
 
 Then add the packs you need:
 
-<table><tr><td width="50%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-validate"><img src="https://img.shields.io/badge/Validate-11%20skills-4f46e5?style=for-the-badge" alt="Validate"></a><br><br>Test the idea: market, price, numbers, offer, plan<br><br><code>/plugin install business-crew-validate@business-crew</code></td><td width="50%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-sell"><img src="https://img.shields.io/badge/Sell-11%20skills-16a34a?style=for-the-badge" alt="Sell"></a><br><br>Get customers: leads, pitch, follow-up, close<br><br><code>/plugin install business-crew-sell@business-crew</code></td></tr></table>
+<table><tr><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-validate"><img src="https://img.shields.io/badge/Validate-9%20skills-4f46e5?style=for-the-badge" alt="Validate"></a><br><br>Test the idea: market, price, numbers, offer, plan<br><br><code>/plugin install business-crew-validate@business-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-sell"><img src="https://img.shields.io/badge/Sell-8%20skills-16a34a?style=for-the-badge" alt="Sell"></a><br><br>Get customers: leads, pitch, follow-up, close<br><br><code>/plugin install business-crew-sell@business-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/business-crew-fund"><img src="https://img.shields.io/badge/Fund-8%20skills-7c3aed?style=for-the-badge" alt="Fund"></a><br><br>Raise money: model, deck, investors, terms<br><br><code>/plugin install business-crew-fund@business-crew</code></td></tr></table>
 
 Type **`/biz`** once to set up your profile. Then just ask:
 
@@ -48,6 +48,8 @@ Type **`/biz`** once to set up your profile. Then just ask:
 > *"what should I focus on in sales this week?"*
 >
 > *"find me 20 prospects and write the first email"*
+>
+> *"should I raise money, and how much?"*
 
 ## 🧑‍🤝‍🧑 Meet your crew
 
@@ -56,7 +58,7 @@ Type **`/biz`** once to set up your profile. Then just ask:
 | Skill | What it does |
 |---|---|
 | `/biz-start` | Walks an idea from "I have an idea" to a priced, tested offer and a business plan, with go, change or stop at every step. |
-| `/biz-week` | A ten-minute weekly sales review: replies waiting, follow-ups due, stuck deals, the month's forecast, three moves. |
+| `/biz-week` | A ten-minute weekly review: replies waiting, follow-ups due, stuck deals, the month's forecast, investors if you are raising, three moves. |
 | `/biz` | Your profile, today's to-do list from the sales board, and which skill to use next. |
 
 ## 💡 Why founders pick it
@@ -72,6 +74,7 @@ Type **`/biz`** once to set up your profile. Then just ask:
 - **No payments created for you.** The crew writes prices and terms; you create invoices or payment links yourself.
 - **Contracts are drafts**, stamped "not legal advice"; have a qualified lawyer review before signing.
 - **Cold emails follow anti-spam basics:** public business information only, your real name and address, an easy opt-out, no tricks. Every cold email passes a check before you see it. Local rules differ, so check yours.
+- **Raising money stays private.** Investor outreach is one to one, never a public offer of shares; rules differ by country, so talk to a lawyer before you take money. Term sheet help is maths and plain English, not legal advice.
 - **Simulations are labelled.** Simulated buyers and review panels are rehearsals, never proof. Only real buyers paying real money count.
 - **Honest numbers.** No invented customers, results or market figures. Estimates show their working.
 

@@ -287,7 +287,7 @@ def mock_journey(spec):
     """Idea -> Validate -> Sell -> Customers, with a dot travelling the path and checkmarks appearing."""
     T = 8
     nodes = [("IDEA", "a business idea", 810, 110), ("VALIDATE", "price, numbers, offer", 1040, 150),
-             ("SELL", "leads, pitch, close", 820, 270), ("CUSTOMERS", "paying, on the board", 1050, 330)]
+             ("SELL", "paying customers", 820, 270), ("FUND", "raise when it makes sense", 1050, 330)]
     path = "M880,140 C960,140 960,180 1040,180 C960,180 960,300 890,300 C960,300 980,360 1050,360"
     o = [f'<path id="jp" d="{path}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="8 8">'
          f'<animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1s" repeatCount="indefinite"/></path>']
@@ -301,7 +301,33 @@ def mock_journey(spec):
     return "\n".join(o)
 
 
-MOCKS = {"board": mock_board, "numbers": mock_numbers, "journey": mock_journey}
+def mock_raise(spec):
+    """Investor cards light up one by one while the raise bar fills toward the target."""
+    T = 10
+    x0, y0, w = 790, 58, 420
+    o = [_card(x0, y0, w, 312, "#ffffff", 18),
+         f'<text x="{x0 + 22}" y="{y0 + 34}" font-size="14" font-weight="800" fill="#1d2230">Your raise</text>',
+         f'<text x="{x0 + w - 22}" y="{y0 + 34}" font-size="12" fill="#6b7180" text-anchor="end">{esc(spec["target"])} target</text>']
+    for i, (name, stage, amount, col) in enumerate(spec["investors"]):
+        y = y0 + 56 + i * 50
+        o.append(f'<g opacity=".35"><animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" '
+                 f'values=".35;.35;1;1;.35" keyTimes="0;{(0.8 + i * 1.5) / T:.3f};{(1.1 + i * 1.5) / T:.3f};0.97;1"/>'
+                 + _card(x0 + 18, y, w - 36, 40, "#f4f5f9", 10)
+                 + f'<circle cx="{x0 + 40}" cy="{y + 20}" r="8" fill="{col}"/>'
+                 + f'<text x="{x0 + 58}" y="{y + 25}" font-size="12.5" font-weight="800" fill="#1d2230">{esc(name)}</text>'
+                 + f'<text x="{x0 + 230}" y="{y + 25}" font-size="11.5" fill="#5c6275">{esc(stage)}</text>'
+                 + f'<text x="{x0 + w - 32}" y="{y + 25}" font-size="12.5" font-weight="800" fill="{col}" '
+                 f'text-anchor="end">{esc(amount)}</text></g>')
+    by = y0 + 268
+    o.append(f'<rect x="{x0 + 18}" y="{by}" width="{w - 36}" height="16" rx="8" fill="#e8e9f0"/>')
+    o.append(f'<rect x="{x0 + 18}" y="{by}" width="0" height="16" rx="8" fill="url(#hg)"><animate attributeName="width" '
+             f'dur="{T}s" repeatCount="indefinite" values="0;0;{(w - 36) * 0.4:.0f};{(w - 36) * 0.4:.0f};{(w - 36) * 0.75:.0f};'
+             f'{(w - 36) * 0.75:.0f};{w - 36};{w - 36};0" keyTimes="0;0.1;0.2;0.25;0.4;0.45;0.6;0.97;1"/></rect>')
+    o.append(f'<text x="{x0 + 18}" y="{by - 8}" font-size="11" font-weight="800" fill="#16a34a" letter-spacing="1">COMMITTED</text>')
+    return "\n".join(o)
+
+
+MOCKS = {"board": mock_board, "numbers": mock_numbers, "journey": mock_journey, "raise": mock_raise}
 
 
 # ------------------------------------------------------------------ packs
@@ -311,23 +337,22 @@ PACKS = {
         "name": "Validate", "title2": "Validate", "grad": ("#0ea5e9", "#6366f1", "#22c55e"), "accent": "#4f46e5", "icon": "spark",
         "tagline": "Test the idea before you spend the money.",
         "sub": "What people already pay for, an honest review, simulated buyers, the price, the numbers and the offer.",
-        "stats": [("11", "skills"), ("1", "business plan"), ("0", "API keys")],
+        "stats": [("9", "skills"), ("1", "business plan"), ("0", "API keys")],
         "mock": "numbers",
         "badges": [("PRICE", "4,999 / mo", "#4f46e5"), ("BREAK-EVEN", "month 4", "#16a34a"), ("CASH NEEDED", "84,190", "#0ea5e9")],
         "demo_title": "Business Crew Validate",
         "demo_lines": [("you", "price my website care plan for dental clinics", None),
                        ("crew", "clinics spend about 15,000 a month on this today (estimate, working shown)", None),
                        ("head", "LADDER  entry 3,750   standard 6,750   premium 10,500  per month", None),
-                       ("ok", "range from 40 simulated buyers: 1,600 to 5,500 (a rehearsal, not proof)", "#22c55e"),
+                       ("ok", "range from a 40-buyer simulated panel: 1,600 to 5,500 (a rehearsal, not proof)", "#22c55e"),
                        ("ok", "margin 84% after direct costs, break-even 14 clients a month", "#22c55e"),
                        ("dim", "saved to plan/pricing.md for the business plan", None)],
         "ready": "PRICE SET. Lock it in, or adjust it?",
-        "groups": [("FIND", [("biz-market", "what people pay for"), ("biz-review", "honest review panel"),
-                             ("biz-buyers", "simulated buyers")]),
+        "groups": [("FIND", [("biz-market", "what people pay for"), ("biz-panel", "sceptics + simulated buyers")]),
                    ("SHAPE", [("biz-pricing", "price from real spend"), ("biz-numbers", "break-even + cash"),
                               ("biz-offer", "an offer that passes")]),
-                   ("BUILD", [("biz-brand", "name + checks"), ("biz-ops", "how it runs"), ("biz-demo", "clickable demo")]),
-                   ("LAUNCH", [("biz-launch", "real-money test first"), ("biz-plan", "one business plan")])],
+                   ("BUILD", [("biz-brand", "name + checks"), ("biz-demo", "clickable demo")]),
+                   ("LAUNCH", [("biz-launch", "day one + real-money test"), ("biz-plan", "one business plan")])],
         "steps_override": [("1", "Install", "one command", "/plugin install ..."), ("2", "Set up once", "what you sell, to whom", "/biz"),
                            ("3", "Test the idea", "step by step", "is my idea any good?"), ("4", "Get the plan", "PDF + next steps", "business-plan.pdf")],
     },
@@ -335,7 +360,7 @@ PACKS = {
         "name": "Sell", "title2": "Sell", "grad": ("#16a34a", "#0ea5e9", "#f59e0b"), "accent": "#16a34a", "icon": "briefcase",
         "tagline": "Find customers. Follow up. Close.",
         "sub": "Leads from public sources, short honest pitches, a sales board, follow-ups, proposals and contracts.",
-        "stats": [("11", "skills"), ("1", "sales board"), ("0", "API keys")],
+        "stats": [("8", "skills"), ("1", "sales board"), ("0", "API keys")],
         "mock": "board",
         "deal_values": ["12,00,000", "35,000", "60,000"],
         "won_steps": ["12,00,000", "12,35,000", "12,95,000"],
@@ -347,21 +372,19 @@ PACKS = {
                        ("ok", "this month      likely 6,13,000   commit 12,00,000", "#22c55e"),
                        ("dim", "follow-up dates exported to your calendar", None)],
         "ready": "Draft the replies and follow-ups now?",
-        "groups": [("FIND", [("biz-leads", "prospects that fit"), ("biz-research", "brief before the call"),
-                             ("biz-pitch", "short, compliant email")]),
-                   ("FOLLOW UP", [("biz-board", "your sales board"), ("biz-followup", "who, when, what"),
+        "groups": [("FIND", [("biz-leads", "prospects that fit"), ("biz-pitch", "research + short email")]),
+                   ("FOLLOW UP", [("biz-board", "deals + forecast"), ("biz-followup", "nudges + win-backs"),
                                   ("biz-objections", "honest answers")]),
-                   ("CLOSE", [("biz-proposal", "priced, same day"), ("biz-contract", "plain-English draft"),
-                              ("biz-forecast", "what will close")]),
-                   ("GROW", [("biz-winback", "revive quiet deals"), ("biz-casestudy", "approved proof")])],
+                   ("CLOSE", [("biz-proposal", "priced, same day"), ("biz-contract", "plain-English draft")]),
+                   ("GROW", [("biz-casestudy", "approved proof")])],
         "steps_override": [("1", "Install", "one command", "/plugin install ..."), ("2", "Set up once", "offer, sender details", "/biz"),
                            ("3", "Find + pitch", "drafts you approve", "find me 20 clinics"), ("4", "Close", "proposal + contract", "board: won")],
     },
     "business-crew": {
         "name": "Business Crew", "title2": "idea to income", "grad": ("#f59e0b", "#ef4444", "#8b5cf6"), "accent": "#ea580c", "icon": "spark",
         "tagline": "Your AI business team inside Claude.",
-        "sub": "Test an idea, price it, find customers and close them, with honest numbers at every step.",
-        "stats": [("25", "skills"), ("any", "currency"), ("0", "API keys")],
+        "sub": "Test an idea, find customers, raise money when it makes sense. Honest numbers at every step.",
+        "stats": [("28", "skills"), ("any", "currency"), ("0", "API keys")],
         "mock": "journey",
         "demo_title": "Business Crew",
         "demo_lines": [("you", "I want to start a website care business for clinics", None),
@@ -371,13 +394,42 @@ PACKS = {
                        ("ok", "price 4,999 a month, break-even 14 clients, real test: 5 paid pilots", "#22c55e"),
                        ("dim", "business-plan.pdf written, next: biz-leads for your first 20 prospects", None)],
         "ready": "IDEA TESTED. Start finding customers now?",
-        "groups": [("ACROSS", [("biz-start", "idea to plan, guided"), ("biz-week", "weekly sales review"),
+        "groups": [("ACROSS", [("biz-start", "idea to plan, guided"), ("biz-week", "weekly review"),
                                ("biz", "profile + today")]),
-                   ("VALIDATE", [("11 skills", "market, price, numbers"), ("", "offer, brand, launch, plan")]),
-                   ("SELL", [("11 skills", "leads, pitch, board"), ("", "follow-ups, proposals, contracts")])],
+                   ("VALIDATE", [("9 skills", "market, price, numbers"), ("", "offer, brand, launch, plan")]),
+                   ("SELL", [("8 skills", "leads, pitch, board"), ("", "follow-ups, proposals, contracts")]),
+                   ("FUND", [("8 skills", "model, deck, investors"), ("", "terms, data room, updates")])],
         "steps_override": [("1", "Install", "one command", "/plugin install ..."), ("2", "Set up once", "what you sell, to whom", "/biz"),
                            ("3", "Test + plan", "guided path", "biz-start"), ("4", "Sell", "drafts you approve", "biz-week")],
     },
+}
+
+
+PACKS["business-crew-fund"] = {
+    "name": "Fund", "title2": "Fund", "grad": ("#8b5cf6", "#ec4899", "#f59e0b"), "accent": "#7c3aed", "icon": "spark",
+    "tagline": "Raise money when it makes sense.",
+    "sub": "Whether to raise, the model, the deck, the right investors, the terms and the updates after.",
+    "stats": [("8", "skills"), ("1", "investor board"), ("0", "API keys")],
+    "mock": "raise", "target": "2,00,00,000",
+    "investors": [("Seedfund Partners", "term sheet", "1,00,00,000", "#7c3aed"),
+                  ("Metro Angels", "committed", "40,00,000", "#16a34a"),
+                  ("Northstar Ventures", "diligence", "60,00,000", "#0ea5e9"),
+                  ("Founder friends", "committed", "20,00,000", "#f59e0b")],
+    "demo_title": "Business Crew Fund",
+    "demo_lines": [("you", "should I even raise money for this?", None),
+                   ("crew", "reading your numbers: 52 clinics, revenue up 21% a month, 14 months of runway", None),
+                   ("head", "VERDICT  not yet: raise in 4 months, after 100 paying clinics", None),
+                   ("ok", "model: break-even month 10, lifetime value 13x the cost to win a clinic", "#22c55e"),
+                   ("ok", "deck: 11 slides, every number traced to your plan", "#22c55e"),
+                   ("dim", "term help is not legal advice: a lawyer reviews before you sign", None)],
+    "ready": "Build the investor list now?",
+    "groups": [("DECIDE", [("biz-raise", "raise, or not yet?")]),
+               ("PROVE", [("biz-model", "market size + model"), ("biz-deck", "deck that checks out")]),
+               ("REACH", [("biz-investors", "who fits, with sources"), ("biz-intro", "intros + outreach"),
+                          ("biz-pitchprep", "practise the call")]),
+               ("CLOSE", [("biz-close", "terms + data room"), ("biz-updates", "monthly updates")])],
+    "steps_override": [("1", "Install", "one command", "/plugin install ..."), ("2", "Set up once", "what you sell, the stage", "/biz"),
+                       ("3", "Decide + prove", "model and deck", "should I raise?"), ("4", "Reach", "drafts you approve", "investor board")],
 }
 
 
