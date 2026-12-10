@@ -56,7 +56,16 @@ $ biz.py forecast
 
 ## Install
 
-In Claude Code:
+**In the Claude desktop app**
+
+1. Copy this page's address: `https://github.com/Dhawansumit/business-crew`
+2. In Claude, open **Plugins**, then **Add**, then **Add marketplace**
+3. Paste the address and click **Sync**
+4. All four packs appear in the list. Install *Business crew* first, then the packs you need.
+
+Typing `/plugin` into a normal chat does not work: use the Plugins screen, or Claude Code below.
+
+**In Claude Code** (the terminal, or the Code tab in the desktop app)
 
 ```
 /plugin marketplace add Dhawansumit/business-crew

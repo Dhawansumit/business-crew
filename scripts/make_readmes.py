@@ -74,7 +74,16 @@ def page(repo, p):
 
 ## Install
 
-In Claude Code:
+**In the Claude desktop app**
+
+1. Copy this page's address: `https://github.com/{OWNER}/{repo}`
+2. In Claude, open **Plugins**, then **Add**, then **Add marketplace**
+3. Paste the address and click **Sync**
+4. {p['desktop_last']}
+
+Typing `/plugin` into a normal chat does not work: use the Plugins screen, or Claude Code below.
+
+**In Claude Code** (the terminal, or the Code tab in the desktop app)
 
 ```
 {install}
@@ -139,6 +148,7 @@ $ biz.py forecast
         "skills": [("biz", "Your profile (what you sell, to whom, price, currency, country), today's to-do list, and which skill to use next."),
                    ("biz-start", "Walks an idea step by step to a priced, tested offer and a business plan, with go, change or stop at every step."),
                    ("biz-week", "A ten-minute weekly review: replies waiting, follow-ups due, stuck deals, the month's forecast, investors if raising, three moves.")],
+        "desktop_last": "All four packs appear in the list. Install *Business crew* first, then the packs you need.",
         "install": ["/plugin marketplace add Dhawansumit/business-crew", "/plugin install business-crew@business-crew",
                     "/plugin install business-crew-validate@business-crew", "/plugin install business-crew-sell@business-crew",
                     "/plugin install business-crew-fund@business-crew"],
@@ -183,6 +193,7 @@ an offer that leaves out the price, the timeline or the refund terms, or leans o
                    ("biz-demo", "A clickable demo page with sample data, to show the idea before it exists."),
                    ("biz-launch", "Day-one operations, then a dated launch that starts with a real-money test."),
                    ("biz-plan", "Everything compiled into one business plan (Markdown, web page and PDF), with an investor version.")],
+        "desktop_last": "Click **Install** next to *Business crew validate*.",
         "install": ["/plugin marketplace add Dhawansumit/business-crew-validate",
                     "/plugin install business-crew-validate@business-crew-validate"],
         "faq": [("Is the panel real customers?", "No, it is a simulation to sharpen the pitch. Only real buyers paying real money count as proof, which is why the launch starts with a paid test."),
@@ -234,6 +245,7 @@ three nudges or 30 days. `biz.py ics` puts them in your calendar.""",
                    ("biz-proposal", "A priced proposal from your call notes, the same day, as a PDF."),
                    ("biz-contract", "A plain-English services agreement draft, stamped not legal advice."),
                    ("biz-casestudy", "A before-and-after from a happy customer, used only after they approve the exact text.")],
+        "desktop_last": "Click **Install** next to *Business crew sell*.",
         "install": ["/plugin marketplace add Dhawansumit/business-crew-sell",
                     "/plugin install business-crew-sell@business-crew-sell"],
         "faq": [("Does it send the emails?", "No. It drafts; you send from your own account."),
@@ -288,6 +300,7 @@ exploding deadlines), and `biz.py dataroom check` lists what is missing and what
                    ("biz-pitchprep", "Practise the hard questions with your own numbers, get graded answers and a plan for the call."),
                    ("biz-close", "SAFEs, notes and priced rounds in plain English with the dilution maths, a term sheet scan, and your data room."),
                    ("biz-updates", "A monthly investor update with growth and runway, plus a short version for investors who said not now.")],
+        "desktop_last": "Click **Install** next to *Business crew fund*.",
         "install": ["/plugin marketplace add Dhawansumit/business-crew-fund",
                     "/plugin install business-crew-fund@business-crew-fund"],
         "faq": [("Will it tell me to raise?", "Only if the numbers support it. Not yet and no are common, honest answers."),
